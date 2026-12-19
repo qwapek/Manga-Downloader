@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Manga Downloader</title>
+    <link rel="icon" href="icons/ml-icon.png" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <div class="app-container">
+
+        <header class="app-header">
+          <div class="brand">
+            <img class="brand__icon" src="icons/ml-icon.png" alt="Manga Downloader" />
+            <div>
+              <h1>Manga Downloader</h1>
+              <p class="subtitle">Скачивание глав с MangaLib</p>
+            </div>
+          </div>
+          <button
+            id="theme-toggle"
+            class="theme-toggle"
+            type="button"
+            aria-label="Переключить на тёмную тему"
+            title="Тёмная тема"
+          >
+            <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+            <span class="theme-toggle__label">Тёмная</span>
+          </button>
+        </header>
+
+        <section class="card source-card">
+          <div class="field-heading">
+            <label for="manga-url">Ссылка на тайтл</label>
+            <span class="field-hint" id="site-hint">Введите ссылку</span>
+          </div>
+          <form id="source-form" class="source-row">
+            <input
+              id="manga-url"
+              type="url"
+              inputmode="url"
+              autocomplete="url"
+              placeholder="https://mangalib.org/ru/manga/..."
+              required
+              class="manga-url-input"
+            />
+            <button id="find-button" class="button button--primary button--large" type="submit">
+              Найти главы
+            </button>
+          </form>
+        </section>
+
+        <section class="chapters-section">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">ГЛАВЫ</span>
+              <h2>Выбор для скачивания</h2>
+            </div>
+            <div class="section-meta">
+              <span id="selected-count">Выбрано: 0</span>
+              <span id="chapter-count">Сначала найдите главы</span>
+            </div>
+          </div>
+
+          <div id="chapter-tools" class="chapter-tools" hidden>
+            <div class="tool-buttons">
+              <button id="select-all-button" class="button" type="button">Выбрать все</button>
+              <button id="clear-button" class="button" type="button">Снять выбор</button>
+            </div>
+            <label class="search-field">
+              <span class="sr-only">Фильтр глав</span>
+              <input id="chapter-filter" type="search" placeholder="Фильтр по главе или тому" />
+            </label>
+          </div>
+
+          <div class="table-card">
+            <table>
+              <thead>
+                <tr>
+                  <th class="check-column"><span class="sr-only">Выбрать</span></th>
+                  <th class="index-column">№</th>
+                  <th>Глава</th>
+                  <th>Том</th>
+                </tr>
+              </thead>
+              <tbody id="chapter-body">
+                <tr class="empty-row">
+                  <td colspan="4">Вставьте ссылку на тайтл и нажмите «Найти главы»</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card download-card">
+          <div class="field-heading">
+            <div>
+              <span class="eyebrow">СОХРАНЕНИЕ</span>
+              <h2>Папка для PDF</h2>
+            </div>
+            <span id="folder-state" class="field-hint">Не выбрана</span>
+          </div>
+          <div class="folder-row">
+            <div id="folder-display" class="folder-display" aria-live="polite">
+              Выберите папку — PDF появятся непосредственно в ней
+            </div>
+            <button id="folder-button" class="button" type="button">Выбрать папку</button>
+          </div>
+
+          <div class="progress-area">
+            <div class="progress-copy">
+              <span id="status-text">Готово к работе</span>
+              <span id="progress-value">0%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div id="progress-bar" class="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="download-actions">
+            <button id="download-button" class="button button--primary button--large" type="button" disabled>
+              Скачать выбранное
+            </button>
+            <button id="cancel-button" class="button" type="button" hidden>Отменить</button>
+          </div>
+        </section>
+
+        <section id="result-card" class="result-card" hidden aria-live="polite">
+          <strong id="result-title"></strong>
+          <p id="result-text"></p>
+        </section>
+
+        <footer>
+          PDF создаются локально. Расширение не отправляет ссылки или файлы сторонним сервисам.
+        </footer>
+      </div>
+    </main>
+
+    <script src="loader.js"></script>
+  </body>
+</html>
